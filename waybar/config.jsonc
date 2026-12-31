@@ -69,7 +69,7 @@
     },
     "network": {
         "format-wifi": "{essid} {signalStrength}% ",
-        "format-ethernet": "{ipaddr} ",
+        "format-ethernet": "{ipaddr} 󰈀",
         "format-disconnected": "⚠",
         "on-click": "alacritty -e nmtui",
         "tooltip-format-wifi": "{ipaddr}",
@@ -77,7 +77,7 @@
     },
     "pulseaudio": {
         "format": "{volume}% {icon} {source_volume}%",
-        "format-muted": "",
+        "format-muted": "󰖁",
         "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "on-click-right": "pavucontrol",
         "format-icons": {
@@ -89,41 +89,39 @@
         }
     },
     "temperature": {
-        "format": "{temperatureC}°C "
+        "format": "{temperatureC}°C ",
+        "interval": 30
     },
     "custom/applemusic": {
-        "exec": "echo '󰎈'",
+        "exec": "command -v chromium >/dev/null && printf '%s\\n' '󰎈'",
         "on-click": "chromium --app=https://music.apple.com/fr/home",
-        "interval": 0,
-        "exec-if": "command -v chromium >/dev/null"
+        "interval": "once",
+        "exec-on-event": false
     },
     "custom/vscode": {
-        "exec": "echo ''",
+        "exec": "command -v code >/dev/null && printf '%s\\n' ''",
         "on-click": "code",
-        "interval": 0,
-        "exec-if": "command -v code >/dev/null"
+        "interval": "once",
+        "exec-on-event": false
     },
     "custom/discord": {
-        "exec": "echo ''",
+        "exec": "command -v discord >/dev/null && printf '%s\\n' '󰙯'",
         "on-click": "discord",
-        "interval": 0,
-        "exec-if": "command -v discord >/dev/null"
+        "interval": "once",
+        "exec-on-event": false
     },
     "custom/logo": {
-        "exec": "echo ''",
         "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/home.sh\"",
-        "interval": 0
+        "format": ""
     },
     "on-sigusr2": "reload",
     "custom/terminal": {
-        "exec": "echo ''",
         "on-click": "alacritty",
-        "interval": 0
+        "format": ""
     },
     "custom/browser": {
-        "exec": "echo '󰖟'",
         "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/desktop.sh\" browser",
-        "interval": 0
+        "format": "󰖟"
     },
     "mpris": {
         "format": "{title} — {artist}",

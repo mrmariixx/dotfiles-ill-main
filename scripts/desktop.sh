@@ -17,12 +17,15 @@ case ${1-} in
             wl-paste --type image --watch cliphist store &
         fi
         has awww && has awww-daemon || exit 0
-        picture=LIKED.jpg
+        picture=LIKED.webp
         if [ -r "$state/wallpaper" ]; then
             IFS= read -r picture < "$state/wallpaper"
         fi
-        case $picture in ''|*/*) picture=LIKED.jpg ;; esac
-        [ -f "$wallpapers/$picture" ] || picture=LIKED.jpg
+        case $picture in ''|*/*) picture=LIKED.webp ;; esac
+        if [ ! -f "$wallpapers/$picture" ]; then
+            picture=${picture%.*}.webp
+        fi
+        [ -f "$wallpapers/$picture" ] || picture=LIKED.webp
         awww-daemon --no-cache &
         for attempt in 1 2 3 4 5; do
             if awww query >/dev/null 2>&1; then
@@ -40,7 +43,7 @@ case ${1-} in
         ) || exit 0
         case $picture in ''|*/*) exit 1 ;; esac
         [ -f "$wallpapers/$picture" ] || exit 1
-        awww img -- "$wallpapers/$picture" || exit
+        awww img --transition-type none -- "$wallpapers/$picture" || exit
         mkdir -p "$state" || exit
         selection=$(mktemp "$state/wallpaper.XXXXXX") || exit
         if printf '%s\n' "$picture" > "$selection" && mv -f -- "$selection" "$state/wallpaper"; then

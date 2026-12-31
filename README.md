@@ -6,13 +6,22 @@ i bordi delle finestre dal menu **Super+P**.
 
 Le anteprime documentano il tema originale. Gli sfondi in `wallpapers/`
 comprendono 188 immagini della raccolta personale, inclusa quella selezionata
-in precedenza, più `LIKED.jpg`, usato al primo avvio.
+in precedenza, più `LIKED.webp`, usato al primo avvio. Le immagini sono
+ottimizzate in WebP con un massimo di 2048 px per lato. Sfondi e anteprime
+occupano circa 44 MiB. I display a più alta risoluzione adattano gli sfondi
+alle dimensioni dello schermo.
+
+La sessione apre Waybar, SwayNC e lo sfondo. Il terminale si apre su richiesta
+con Super+Return. Terminale e barra hanno sfondi opachi. Hyprland disattiva
+sfocatura e ombre e mantiene animazioni brevi per l’apertura delle finestre e
+il cambio workspace.
+Waybar usa launcher statici o controlli eseguiti una sola volta.
 
 <p align="center">
-  <img src="screenshots/image.png" alt="Desktop originale" width="46%">
-  <img src="screenshots/image%20copy.png" alt="Preset originale con launcher" width="46%">
-  <img src="screenshots/image%20copy%203.png" alt="Desktop originale con terminali" width="46%">
-  <img src="screenshots/image%20copy%202.png" alt="Sfondo originale" width="46%">
+  <img src="screenshots/image.webp" alt="Desktop originale" width="46%">
+  <img src="screenshots/image%20copy.webp" alt="Preset originale con launcher" width="46%">
+  <img src="screenshots/image%20copy%203.webp" alt="Desktop originale con terminali" width="46%">
+  <img src="screenshots/image%20copy%202.webp" alt="Sfondo originale" width="46%">
 </p>
 
 ## Pacchetti e sessione
@@ -36,7 +45,7 @@ questi pacchetti dell'[indice ufficiale Void x86_64](https://repo-default.voidli
 
 ```sh
 sudo xbps-install -S git dbus alacritty Waybar wofi SwayNotificationCenter \
-  awww font-firacode nerd-fonts-symbols-ttf font-awesome6 procps-ng
+  awww font-firacode nerd-fonts-symbols-ttf procps-ng
 ```
 
 Predisponi un provider per la sessione e per il seat. Per un avvio da TTY su
@@ -82,9 +91,17 @@ git clone /percorso/dotfiles-ill-main.bundle dotfiles-ill-main
 cd dotfiles-ill-main
 ```
 
-Per una revisione già pubblicata, la sorgente è il
-[repository GitHub](https://github.com/mrmariixx/dotfiles-ill-main). Esegui i
-passaggi dalla radice di una revisione che contiene `hypr/hyprland.lua`.
+Per scaricare la versione corrente con i soli file recenti, usa un clone
+superficiale. L'intera cronologia Git contiene anche gli sfondi originali.
+
+```sh
+git clone --depth 1 https://github.com/mrmariixx/dotfiles-ill-main.git
+cd dotfiles-ill-main
+```
+
+Per aggiornare un'installazione precedente, usa lo stesso blocco di installazione
+dal checkout aggiornato. Al login la selezione precedente viene cercata anche
+con l'estensione `.webp`.
 
 Prima di installare, esegui `Hyprland --verify-config -c "$PWD/hypr/hyprland.lua"`.
 Controlla i profili dei monitor `eDP-1` e `HDMI-A-1` e `kb_layout = "fr"` in
@@ -158,7 +175,7 @@ installazione, gestiscili dal sistema secondo il
 | Super+Shift+N | Centro notifiche |
 | Super+S | Calendario |
 | Super+I | Controlli multimediali |
-| Super+G | Modalità gioco, sospende animazioni, sfocatura e ombre di Hyprland |
+| Super+G | Modalità gioco, disattiva le animazioni di Hyprland |
 | Super+L | Blocca lo schermo |
 | Super+Return | Alacritty |
 | Super+B, Super+E | Browser, file manager |

@@ -1,11 +1,11 @@
 * {
-    font-family: "Fira Code", "Symbols Nerd Font Mono", "Font Awesome 6 Free", "Font Awesome 6 Brands", sans-serif;
+    font-family: "Fira Code", "Symbols Nerd Font Mono", sans-serif;
     font-size: 13px;
     color: #fff;
 }
 
 window#waybar {
-    background: rgba(16, 16, 16, 0.88);
+    background: #101010;
     border-radius: 10px;
 }
 

@@ -3,7 +3,6 @@ size = 14.0
 normal = { family = "Fira Code", style = "Regular" }
 
 [window]
-opacity = 0.88
 padding = { x = 4, y = 4 }
 
 [scrolling]

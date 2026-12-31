@@ -21,9 +21,9 @@ end
 hl.config({
     general = { gaps_in = 5, gaps_out = 20, border_size = 2, col = white, layout = "dwindle" },
     decoration = {
-        rounding = 8, rounding_power = 10, inactive_opacity = 0.94,
-        shadow = { enabled = true, range = 25, render_power = 4, color = "rgba(000000aa)" },
-        blur = { enabled = true, size = 5, passes = 1, vibrancy = 0.18, vibrancy_darkness = 0.2 },
+        rounding = 8, rounding_power = 10,
+        shadow = { enabled = false },
+        blur = { enabled = false },
     },
     animations = { enabled = true },
     dwindle = { preserve_split = true },
@@ -33,36 +33,9 @@ hl.config({
 hl.device({ name = "epic-mouse-v1", sensitivity = -0.5 })
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
-local curves = {
-    easeOutQuint = { {0.23, 1}, {0.32, 1} },
-    linear = { {0, 0}, {1, 1} },
-    almostLinear = { {0.5, 0.5}, {0.75, 1} },
-    quick = { {0.15, 0}, {0.1, 1} },
-}
-for name, points in pairs(curves) do
-    hl.curve(name, { type = "bezier", points = points })
-end
-for _, animation in ipairs({
-    { "border", 5.39, "easeOutQuint" },
-    { "windows", 4.79, "easeOutQuint" },
-    { "windowsIn", 4.1, "easeOutQuint", "popin 87%" },
-    { "windowsOut", 1.49, "linear", "popin 87%" },
-    { "fadeIn", 1.73, "almostLinear" },
-    { "fadeOut", 1.46, "almostLinear" },
-    { "fade", 3.03, "quick" },
-    { "layers", 3.81, "easeOutQuint" },
-    { "layersIn", 4, "easeOutQuint", "fade" },
-    { "layersOut", 1.5, "linear", "fade" },
-    { "fadeLayersIn", 1.79, "almostLinear" },
-    { "fadeLayersOut", 1.39, "almostLinear" },
-    { "workspaces", 2.3, "easeOutQuint", "slidevertfade" },
-    { "workspacesIn", 1.21, "almostLinear", "fade" },
-    { "workspacesOut", 1.94, "almostLinear", "fade" },
-    { "zoomFactor", 7, "quick" },
-}) do
-    local leaf, speed, bezier, style = table.unpack(animation)
-    hl.animation({ leaf = leaf, enabled = true, speed = speed, bezier = bezier, style = style })
-end
+hl.animation({ leaf = "global", enabled = false })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 2, bezier = "default", style = "popin 96%" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "default", style = "slide" })
 
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
 hl.window_rule({
@@ -85,10 +58,8 @@ hl.window_rule({ match = { title = "^Nouvel onglet – Brave$" }, opacity = 0.8 
 hl.window_rule({
     match = { class = "^Roblox Studio$" }, float = true, center = true, no_max_size = true, size = "1920 1080",
 })
-hl.layer_rule({ match = { namespace = "^wofi$" }, blur = true, ignore_alpha = 0.5 })
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd(terminal)
     hl.exec_cmd("waybar")
     hl.exec_cmd("swaync")
     hl.exec_cmd(desktop .. " autostart")
@@ -157,10 +128,7 @@ bind("I", dsp.exec_cmd(desktop .. " media"))
 local game_mode = false
 bind("G", function()
     game_mode = not game_mode
-    hl.config({
-        animations = { enabled = not game_mode },
-        decoration = { blur = { enabled = not game_mode }, shadow = { enabled = not game_mode } },
-    })
+    hl.config({ animations = { enabled = not game_mode } })
     hl.notification.create({ text = game_mode and "Game mode: on" or "Game mode: off", timeout = 1800 })
 end)
 
