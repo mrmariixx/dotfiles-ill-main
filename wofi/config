@@ -3,4 +3,4 @@ height=400
 location=center
 show=drun
 allow_images=true
-style=wofi/style.css
+term=alacritty

@@ -1,34 +1,27 @@
 {
     "layer": "top",
     "position": "top",
-    "width": 1684,
-    "spacing": 25,
-    "padding": 1,
+    "spacing": 16,
     "margin-top": 2,
-    "height": 5,
-
     "modules-left": [
         "custom/logo",
-        "hyprland/workspaces",
+        "hyprland/workspaces"
     ],
-
-    "modules-center":[
-        "custom/kitty",
-        "custom/opera",
+    "modules-center": [
+        "custom/terminal",
+        "custom/browser",
         "custom/vscode",
         "custom/discord",
         "custom/applemusic"
-
     ],
-    "modules-right":[
-        "custom/media",
+    "modules-right": [
+        "mpris",
         "pulseaudio",
         "temperature",
         "network",
         "battery",
         "clock"
     ],
-
     "hyprland/workspaces": {
         "format": "{icon}",
         "format-icons": {
@@ -42,90 +35,102 @@
         },
         "persistent-workspaces": {
             "*": 5
-        }
+        },
+        "show-special": false
     },
-
     "clock": {
-        "format": "{:%H:%M}"
+        "format": "{:%H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "on-click": "gsimplecal"
     },
-
     "battery": {
         "format": "{capacity}% {icon}",
         "format-charging": "  {capacity}%",
         "format-plugged": "  {capacity}%",
         "format-full": "  {capacity}%",
-        "format-icons": ["","","","",""],
-        "states": { "warning": 30, "critical": 15 }
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        "states": {
+            "warning": 30,
+            "critical": 15,
+            "urgent": 10,
+            "empty": 5
+        },
+        "events": {
+            "on-discharging-warning": "notify-send -u low Battery 'Pense à charger !'",
+            "on-discharging-urgent": "notify-send Battery 'Charge ton PC'",
+            "on-discharging-empty": "notify-send -u critical Battery 'Charge maintenant !'"
+        }
     },
-
     "network": {
         "format-wifi": "{essid} {signalStrength}% ",
         "format-ethernet": "{ipaddr} ",
         "format-disconnected": "⚠",
-        "on-click": "kitty -e nmtui",
+        "on-click": "alacritty -e nmtui",
         "tooltip-format-wifi": "{ipaddr}",
         "tooltip-format-ethernet": "{ipaddr}"
     },
-
     "pulseaudio": {
         "format": "{volume}% {icon} {source_volume}%",
         "format-muted": "",
-        "on-click": "pamixer -t",
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "on-click-right": "pavucontrol",
         "format-icons": {
-            "default": ["", "", ""]
+            "default": [
+                "",
+                "",
+                ""
+            ]
         }
     },
-
     "temperature": {
         "format": "{temperatureC}°C "
     },
-
-    "custom/kitty": {
-        "exec": "echo ''",
-        "on-click": "kitty",
-        "interval": 0
+    "custom/applemusic": {
+        "exec": "echo '󰎈'",
+        "on-click": "chromium --app=https://music.apple.com/fr/home",
+        "interval": 0,
+        "exec-if": "command -v chromium >/dev/null"
     },
-
-    "custom/opera": {
-        "exec": "echo '󰖟'",
-        "on-click": "brave",
-        "interval": 0
-    },
-
-    "custom/applemusic":{
-
-        "exec":"echo '󰎈'",
-        "on-click":"chromium --app=https://music.apple.com/fr/home",
-        "interval":0
-
-    },
-
     "custom/vscode": {
         "exec": "echo ''",
         "on-click": "code",
-        "interval": 0
+        "interval": 0,
+        "exec-if": "command -v code >/dev/null"
     },
-
     "custom/discord": {
         "exec": "echo ''",
         "on-click": "discord",
+        "interval": 0,
+        "exec-if": "command -v discord >/dev/null"
+    },
+    "custom/logo": {
+        "exec": "echo ''",
+        "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/home.sh\"",
         "interval": 0
     },
-
-    "custom/logo":{
-        "exec": "echo ''",
-        "on-click": "scripts/home.sh",
-        "interval":0
+    "on-sigusr2": "reload",
+    "custom/terminal": {
+        "exec": "echo ''",
+        "on-click": "alacritty",
+        "interval": 0
     },
-    
-    "custom/media": {
-        "exec": "scripts/media.sh",
-        "format": "{}", 
-        "interval": 2,
-        "on-click": "playerctl play-pause",
+    "custom/browser": {
+        "exec": "echo '󰖟'",
+        "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/desktop.sh\" browser",
+        "interval": 0
+    },
+    "mpris": {
+        "format": "{title} — {artist}",
+        "format-paused": "⏸ {title} — {artist}",
+        "title-len": 28,
+        "artist-len": 16,
         "on-scroll-up": "playerctl next",
         "on-scroll-down": "playerctl previous"
-
     }
 }

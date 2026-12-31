@@ -22,7 +22,6 @@
   "fit-to-screen": true,
   "relative-timestamps": true,
   "control-center-width": 300,
-  "control-center-height": 1036,
   "notification-window-width": 500,
   "keyboard-shortcuts": true,
   "notification-grouping": true,
@@ -31,25 +30,6 @@
   "hide-on-clear": false,
   "hide-on-action": true,
   "text-empty": "No Notifications",
-  "script-fail-notify": true,
-  "scripts": {
-    "example-script": {
-      "exec": "echo 'Do something...'",
-      "urgency": "Normal"
-    },
-    "example-action-script": {
-      "exec": "echo 'Do something actionable!'",
-      "urgency": "Normal",
-      "run-on": "action"
-    }
-  },
-  "notification-visibility": {
-    "example-name": {
-      "state": "muted",
-      "urgency": "Low",
-      "app-name": "Spotify"
-    }
-  },
   "widgets": [
     "inhibitors",
     "title",
@@ -72,43 +52,6 @@
     },
     "dnd": {
       "text": "Do Not Disturb"
-    },
-    "label": {
-      "max-lines": 5,
-      "text": "Label Text"
-    },
-    "mpris": {
-      "blacklist": [],
-      "autohide": false,
-      "show-album-art": "always",
-      "loop-carousel": false
-    },
-    "buttons-grid": {
-    "buttons-per-row": 4,
-    "actions": [
-        {
-            "label": "",
-            "type": "toggle",
-            "command": "nmcli radio wifi off || nmcli radio wifi on",
-            "update-command": "nmcli radio wifi | grep enabled"
-        },
-        {
-            "label": "",
-            "type": "toggle",
-            "command": "rfkill block bluetooth || rfkill unblock bluetooth",
-            "update-command": "rfkill list bluetooth | grep -q 'unblocked'"
-        },
-        {
-            "label": "",
-            "type": "command",
-            "command": "systemctl poweroff"
-        },
-        {
-            "label": "",
-            "type": "command",
-            "command": "systemctl suspend"
-        }
-      ]
     }
   }
 }

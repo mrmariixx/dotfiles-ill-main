@@ -1,34 +1,14 @@
-#!/bin/bash
+#!/bin/sh
 
-# Switch to workspace 1
-hyprctl dispatch workspace 1
-
-sleep 0.2
-
-### 1) cava (kitty)
-kitty --title cava -e cava &
-sleep 0.3
-hyprctl dispatch focuswindow title:cava
-hyprctl dispatch movewindowpixel exact 22 826
-hyprctl dispatch resizewindowpixel exact 1876 232
-
-### 2) peaclock (kitty)
-kitty --title peaclock -e peaclock &
-sleep 0.3
-hyprctl dispatch focuswindow title:peaclock
-hyprctl dispatch movewindowpixel exact 1295 60
-hyprctl dispatch resizewindowpixel exact 603 752
-
-### 3) Apple Music (Chromium APP mode)
-chromium --app="https://music.apple.com/fr/home" &
-sleep 1.2
-hyprctl dispatch focuswindow class:chromium
-hyprctl dispatch movewindowpixel exact 680 60
-hyprctl dispatch resizewindowpixel exact 601 752
-
-### 4) Terminal ~ (kitty)
-kitty --title home &
-sleep 0.3
-hyprctl dispatch focuswindow title:home
-hyprctl dispatch movewindowpixel exact 22 60
-hyprctl dispatch resizewindowpixel exact 644 752
+# Launch rules apply when each new window maps, independently of startup timing.
+hyprctl dispatch 'hl.dsp.focus({ workspace = 1 })' || exit
+if command -v cava >/dev/null 2>&1; then
+    hyprctl dispatch 'hl.dsp.exec_cmd("alacritty --title cava -e cava", { float = true, move = "22 monitor_h-254", size = "monitor_w-44 232" })'
+fi
+if command -v peaclock >/dev/null 2>&1; then
+    hyprctl dispatch 'hl.dsp.exec_cmd("alacritty --title peaclock -e peaclock", { float = true, move = "monitor_w*0.68 60", size = "monitor_w*0.30 monitor_h-330" })'
+fi
+if command -v chromium >/dev/null 2>&1; then
+    hyprctl dispatch 'hl.dsp.exec_cmd("chromium --app=https://music.apple.com/fr/home", { float = true, move = "monitor_w*0.35 60", size = "monitor_w*0.31 monitor_h-330" })'
+fi
+exec hyprctl dispatch 'hl.dsp.exec_cmd("alacritty --title home", { float = true, move = "22 60", size = "monitor_w*0.32 monitor_h-330" })'

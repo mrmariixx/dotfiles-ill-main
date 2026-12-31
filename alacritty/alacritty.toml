@@ -1,0 +1,46 @@
+[font]
+size = 14.0
+normal = { family = "Fira Code", style = "Regular" }
+
+[window]
+opacity = 0.88
+padding = { x = 4, y = 4 }
+
+[scrolling]
+history = 10000
+
+[cursor]
+style = { shape = "Block", blinking = "On" }
+blink_interval = 550
+
+[colors.primary]
+background = "#121212"
+foreground = "#FFFFFF"
+
+[colors.cursor]
+text = "#121212"
+cursor = "#FFFFFF"
+
+[colors.selection]
+text = "#121212"
+background = "#EEEEEE"
+
+[colors.normal]
+black = "#252525"
+red = "#B8B8B8"
+green = "#D2D2D2"
+yellow = "#E0E0E0"
+blue = "#ADADAD"
+magenta = "#BCBCBC"
+cyan = "#D8D8D8"
+white = "#EEEEEE"
+
+[colors.bright]
+black = "#888888"
+red = "#C8C8C8"
+green = "#E2E2E2"
+yellow = "#EAEAEA"
+blue = "#BBBBBB"
+magenta = "#CCCCCC"
+cyan = "#F2F2F2"
+white = "#FFFFFF"
